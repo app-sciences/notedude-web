@@ -954,7 +954,33 @@ a:focus-visible,button:focus-visible {outline:2px solid var(--accent);outline-of
 <section id="changelog">
   <div class="container">
     <div class="section-label"><span class="hash">##</span> changelog</div>
-    <h2 class="section-title">what shipped.</h2><div class="changelog"><div class="change"><div class="change-meta"><div class="change-version">app update</div><time class="change-date" datetime="2026-10-22">2026-10-22</time></div><ul class="change-items"><li><a href="/blog/notes-find-their-way-back.html">the note you just touched comes back to the top.</a></li><li>A small sorting change makes a busy notebook feel much less forgetful.</li></ul></div><div class="change"><div class="change-meta"><div class="change-version">app update</div><time class="change-date" datetime="2026-10-11">2026-10-11</time></div><ul class="change-items"><li><a href="/blog/markdown-backups-and-better-keys.html">plain text grew a few superpowers.</a></li><li>Full Markdown rendering, portable backups, and a more deliberate keyboard map.</li></ul></div><div class="change"><div class="change-meta"><div class="change-version">app update</div><time class="change-date" datetime="2026-10-03">2026-10-03</time></div><ul class="change-items"><li><a href="/blog/know-when-your-notes-are-safe.html">less guessing about saves. fewer accidental edits.</a></li><li>The app now tells you more about what it’s doing while getting out of your way.</li></ul></div><div class="change"><div class="change-meta"><div class="change-version">app update</div><time class="change-date" datetime="2026-08-03">2026-08-03</time></div><ul class="change-items"><li><a href="/blog/tags-with-context.html">one client brief. a dozen project notes.</a></li><li>Tag-pinning and task moves make a small notebook useful for work that spreads across projects.</li></ul></div>
+    <h2 class="section-title">what shipped.</h2><div class="changelog">
+      <div class="change">
+        <div class="change-meta"><a class="change-version" href="https://github.com/app-sciences/notedude2/releases/tag/v2026.11.29">v2026.11.29</a></div>
+        <ul class="change-items">
+          <li>Three-state checklists track to do, in progress, and done. Open keyboard help for the MCP setup guide. <a href="https://github.com/app-sciences/notedude2/pull/293">#293</a> · <a href="https://github.com/app-sciences/notedude2/pull/301">#301</a></li>
+          <li>Select a whole note with ⇧⌘A or Ctrl+Shift+A while browsing. <a href="https://github.com/app-sciences/notedude2/pull/292">#292</a></li>
+          <li>Companion MCP tools can read a note by ID, update its text or pin, and archive or restore it. <a href="https://github.com/app-sciences/notedude_mcp/pull/38">#38</a> · <a href="https://github.com/app-sciences/notedude_mcp/pull/39">#39</a></li>
+        </ul>
+      </div>
+      <div class="change">
+        <div class="change-meta"><a class="change-version" href="https://github.com/app-sciences/notedude2/releases/tag/v2026.11.26">v2026.11.26</a></div>
+        <ul class="change-items">
+          <li>Undo heading and list formatting. Undo history now survives a reload in the same tab. <a href="https://github.com/app-sciences/notedude2/pull/256">#256</a></li>
+          <li>An empty paste preserves selected text, and changes to different demo notes survive edits in separate tabs. <a href="https://github.com/app-sciences/notedude2/pull/254">#254</a> · <a href="https://github.com/app-sciences/notedude2/pull/255">#255</a></li>
+        </ul>
+      </div>
+      <div class="change">
+        <div class="change-meta"><a class="change-version" href="https://github.com/app-sciences/notedude2/releases/tag/v2026.11.09">v2026.11.09</a></div>
+        <ul class="change-items">
+          <li>Attach files up to 20 MB on the premium plan. View images inline or press <kbd>o</kbd> to open an attachment. The companion MCP tool can attach files too. <a href="https://github.com/app-sciences/notedude2/pull/261">#261</a> · <a href="https://github.com/app-sciences/notedude_mcp/pull/34">#34</a></li>
+          <li>On mobile, tap the command keypad to use shortcuts. On desktop, select text directly in the reading pane. <a href="https://github.com/app-sciences/notedude2/pull/261">#261</a></li>
+        </ul>
+      </div>
+    </div>
+    <details class="full-map">
+      <summary>earlier changes · october 22 and before</summary>
+<div class="changelog"><div class="change"><div class="change-meta"><div class="change-version">app update</div><time class="change-date" datetime="2026-10-22">2026-10-22</time></div><ul class="change-items"><li><a href="/blog/notes-find-their-way-back.html">the note you just touched comes back to the top.</a></li><li>A small sorting change makes a busy notebook feel much less forgetful.</li></ul></div><div class="change"><div class="change-meta"><div class="change-version">app update</div><time class="change-date" datetime="2026-10-11">2026-10-11</time></div><ul class="change-items"><li><a href="/blog/markdown-backups-and-better-keys.html">plain text grew a few superpowers.</a></li><li>Full Markdown rendering, portable backups, and a more deliberate keyboard map.</li></ul></div><div class="change"><div class="change-meta"><div class="change-version">app update</div><time class="change-date" datetime="2026-10-03">2026-10-03</time></div><ul class="change-items"><li><a href="/blog/know-when-your-notes-are-safe.html">less guessing about saves. fewer accidental edits.</a></li><li>The app now tells you more about what it’s doing while getting out of your way.</li></ul></div><div class="change"><div class="change-meta"><div class="change-version">app update</div><time class="change-date" datetime="2026-08-03">2026-08-03</time></div><ul class="change-items"><li><a href="/blog/tags-with-context.html">one client brief. a dozen project notes.</a></li><li>Tag-pinning and task moves make a small notebook useful for work that spreads across projects.</li></ul></div>
       <div class="change">
         <div class="change-meta">
           <div class="change-version">v0.5.0</div>
@@ -1015,6 +1041,7 @@ a:focus-visible,button:focus-visible {outline:2px solid var(--accent);outline-of
         </ul>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
