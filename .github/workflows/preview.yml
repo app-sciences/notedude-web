@@ -1,7 +1,7 @@
 name: Preview Firebase Hosting
 on:
   pull_request:
-    branches: [main]
+    branches: [main, update/landing-features-journal]
     types: [opened, synchronize, reopened]
 
 permissions:

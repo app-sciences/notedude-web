@@ -298,6 +298,19 @@
   .key-indicator.show { opacity: 1; }
   .demo-frame { position: relative; }
 
+  .demo-frame [hidden] { display: none; }
+  .demo-interlude { padding: 32px 24px; white-space: pre-line; overflow-wrap: anywhere; }
+  #demo-command { color: var(--accent-bright); }
+  .demo-preview-bubble {
+    position: absolute; bottom: 16px; left: 16px;
+    background: var(--accent-bg); color: var(--fg-bright);
+    border: 1px solid var(--accent-bright); border-radius: 4px; padding: 8px 12px;
+  }
+  .demo-frame.story .demo-body { grid-template-columns: minmax(0, 35%) minmax(0, 1fr); }
+  .demo-frame.story .demo-detail, .demo-frame.story .demo-note-title,
+  .demo-frame.story .demo-note-meta { overflow-wrap: anywhere; white-space: normal; }
+  .demo-interlude.end-card { display: grid; place-items: center; min-height: 300px; text-align: center; }
+
   /* ─────────── section ─────────── */
   section {
     padding: 56px 0;
@@ -777,7 +790,7 @@ a:focus-visible,button:focus-visible {outline:2px solid var(--accent);outline-of
     <div class="demo-frame">
       <div class="demo-titlebar">
         <div class="dots"><span></span><span></span><span></span></div>
-        <div>note_dude</div>
+        <div id="demo-window-title">note_dude</div>
       </div>
       <div class="demo-app">
         <div class="demo-search">
@@ -795,6 +808,11 @@ a:focus-visible,button:focus-visible {outline:2px solid var(--accent);outline-of
           </div>
         </div>
       </div>
+      <div class="demo-interlude" hidden>
+        <div id="demo-exchange"></div>
+        <p id="demo-command"></p>
+      </div>
+      <div class="demo-preview-bubble" hidden>regex search — coming soon</div>
       <div class="key-indicator" id="key-indicator"></div>
     </div>
     <div class="demo-controls"><p id="demo-caption"></p><div><button id="demo-toggle" type="button">pause demo</button> <button id="demo-next" type="button">next →</button></div></div>
@@ -1113,28 +1131,96 @@ a:focus-visible,button:focus-visible {outline:2px solid var(--accent);outline-of
     {label:'05 / undo',key:'z · undo   Shift+Z · redo',search:'#tasks-nearterm',title:'Ship the client handoff',body:'Moved too soon? Take it back.\n\n#client-acme #tasks-nearterm',caption:'Undo note actions and ordinary saved text edits within the session.'},
     {label:'06 / backup',key:'Shift+E · export',search:'',title:'your notes, to go.',body:'Export all notes → JSON backup\nImport a backup → Shift+I\n\nKeep a copy somewhere you control.',caption:'Back up the notebook without copying notes one at a time.'}
   ];
-  let index=0, paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
+  const brief = 'nbino — client brief';
+  const client = '#client-nbino';
+  const briefText = 'client: nbino (Naughty Brains Innovations)\ngithub: github.com/app-sciences\nsite: appsci.dev';
+  const task = 'run penetration test on notedude.app';
+  const taskTags = client + ' #tasks-today';
+  const pinned = [brief, '# · ' + client];
+  const taskRow = [task, taskTags];
+  const launch = '#proj-notedude-launch';
+  const chatTags = launch + ' #chats-muse';
+  const chatTitle = 'launch window';
+  const exchange = 'you: what do we call the launch window?\n\nmuse: the cobalt window.';
+  const command = 'file this ' + launch;
+  const chatNote = exchange + '\n\nyou: ' + command + '\n\n' + chatTags;
+
+  const clientSteps = [
+    {key:'c · new note', title:brief, body:briefText, rows:[[brief, 'just now']], caption:'start with the client brief.'},
+    {key:'Esc · save', title:brief, body:briefText + '\n' + client, rows:[[brief, client]], caption:'give the brief its client tag.'},
+    {key:'Shift+P · tag-pin', title:brief, body:briefText + '\n' + client, rows:[pinned], caption:'pin the brief for searches on its first tag.'},
+    {key:'/ · search', search:client, title:brief, body:briefText + '\n' + client, rows:[pinned], caption:'there’s the reference note.'},
+    {key:'c · new note', search:client, title:task, body:taskTags, rows:[pinned, taskRow], selected:1, caption:'a new note inherits the client tag. add #tasks-today.'},
+    {search:client, title:brief, body:briefText + '\n' + client, rows:[pinned, taskRow], caption:"one tag = the whole client file. brief pinned on top, today's task right under it."}
+  ];
+  const fileSteps = [
+    {screen:'muse', caption:'in a connected muse chat, file the exchange.'},
+    {title:chatTitle, body:chatNote, rows:[[chatTitle, chatTags]], caption:'the saved exchange, with its project and source tags.'},
+    {preview:true, search:'/cobalt\\s+window/i', title:chatTitle, body:chatNote, rows:[[chatTitle, chatTags]], caption:'find the launch conversation by a phrase inside it.'},
+    {screen:'end', caption:'the models are for thinking. this is for remembering.'}
+  ];
+  for (const [label, steps] of [['07 / organize a client', clientSteps], ['08 / file this', fileSteps]]) {
+    scenes.push(...steps.map(step => ({label, ...step})));
+  }
+
+  const frame = document.querySelector('.demo-frame');
+  const windowTitle = document.getElementById('demo-window-title');
+  const app = frame.querySelector('.demo-app');
+  const interlude = frame.querySelector('.demo-interlude');
+  const bubble = frame.querySelector('.demo-preview-bubble');
+  const exchangeEl = document.getElementById('demo-exchange');
+  const commandEl = document.getElementById('demo-command');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0, paused = reduced.matches, timer, typing;
+
   function render(){
-    const s=scenes[index];
-    title.textContent=s.title;
+    const s = scenes[index];
+    if (typing) typing.cancel();
+    app.hidden = !!s.screen;
+    interlude.hidden = !s.screen;
+    interlude.classList.toggle('end-card', s.screen === 'end');
+    frame.classList.toggle('story', !!s.rows);
+    windowTitle.textContent = s.screen === 'muse' ? 'muse.ai' : 'note_dude';
+    bubble.hidden = !s.preview;
+    indicator.textContent = s.key || '';
+    indicator.classList.toggle('show', !!s.key);
+    caption.textContent = s.label + ' — ' + s.caption;
+    if (s.screen) {
+      exchangeEl.textContent = s.screen === 'muse' ? exchange : s.caption;
+      commandEl.hidden = s.screen !== 'muse';
+      commandEl.textContent = 'you: ' + command;
+      if (s.screen === 'muse' && !paused && !reduced.matches) {
+        commandEl.style.width = 'fit-content';
+        typing = commandEl.animate([{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0)'}],
+          {duration:1400, easing:'steps(' + command.length + ', end)'});
+      }
+      return;
+    }
+    title.textContent = s.title;
     if(s.html) body.innerHTML=s.body; else body.textContent=s.body;
-    search.textContent=s.search; placeholder.hidden=!!s.search;
-    indicator.textContent=s.key; indicator.classList.add('show');
-    caption.textContent=s.label+' — '+s.caption;
-    list.innerHTML='';
-    [s.title,'Acme · standing brief','Prototype review','Weekend ideas'].forEach((name,i)=>{
-      const row=document.createElement('div'); row.className='demo-note'+(i===0?' selected':'');
-      const heading=document.createElement('div'); heading.className='demo-note-title'; heading.textContent=name;
-      const meta=document.createElement('div'); meta.className='demo-note-meta'; meta.textContent=i===0?'just now | '+(s.search||'#client-acme'):'#project';
+    search.textContent = s.search || '';
+    placeholder.hidden = !!s.search;
+    const rows = s.rows || [s.title,'Acme · standing brief','Prototype review','Weekend ideas']
+      .map((name,i) => [name, i ? '#project' : 'just now | ' + (s.search || '#client-acme')]);
+    list.replaceChildren();
+    rows.forEach(([name, detail], i) => {
+      const row = document.createElement('div');
+      row.className = 'demo-note' + (i === (s.selected || 0) ? ' selected' : '');
+      const heading = document.createElement('div'); heading.className='demo-note-title'; heading.textContent=name;
+      const meta = document.createElement('div'); meta.className='demo-note-meta'; meta.textContent=detail;
       row.append(heading,meta); list.append(row);
     });
-    toggle.textContent=paused?'play demo':'pause demo';
   }
   function schedule(){clearTimeout(timer);if(!paused)timer=setTimeout(()=>{index=(index+1)%scenes.length;render();schedule();},4800);}
-  toggle.addEventListener('click',()=>{paused=!paused;render();schedule();});
+  function syncControl(){ toggle.textContent = paused ? 'play demo' : 'pause demo'; }
+  toggle.addEventListener('click',()=>{
+    paused = !paused;
+    if (typing && typing.playState !== 'finished' && typing.playState !== 'idle') paused ? typing.pause() : typing.play();
+    syncControl(); schedule();
+  });
   next.addEventListener('click',()=>{index=(index+1)%scenes.length;render();schedule();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else schedule();});
-  render();schedule();
+  render();syncControl();schedule();
 })();
 
 // ─────────── DONATE: crypto reveal & copy ───────────
