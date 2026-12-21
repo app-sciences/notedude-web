@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>security and vulnerability disclosure — note_dude</title><meta name="description" content="How to report a security problem in NoteDude, what is in scope, and how we respond."><link rel="icon" type="image/svg+xml" href="/notedude-n_d-icon.svg"><style>
+  :root { --bg:#0a0a0a; --fg:#d8d8d2; --fg-bright:#ececea; --fg-dim:#9a9a92; --accent:#8d8ad4; --accent-bright:#a6a3e6; --accent-bg:#2c2b58; --border:#1f1f1d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--fg); font-family:'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:14px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { color:var(--accent-bright); text-decoration:underline; text-underline-offset:3px; }
+  ::selection { background:var(--accent-bg); color:var(--fg-bright); }
+  .container { max-width:760px; margin:0 auto; padding:0 28px; }
+  header { border-bottom:1px solid var(--border); padding:14px 0; font-size:13px; }
+  header .prompt { color:var(--accent); }
+  header a { color:var(--fg-bright); }
+  main { padding:48px 0 64px; }
+  h1 { color:var(--fg-bright); font-size:22px; font-weight:500; margin-bottom:8px; }
+  h2 { color:var(--fg-bright); font-size:15px; font-weight:500; margin:36px 0 10px; }
+  h2::before { content:"## "; color:var(--accent); }
+  p { margin:0 0 12px; }
+  ul { margin:0 0 12px 20px; }
+  li { margin:4px 0; }
+  .lead { color:var(--fg-dim); }
+  code { color:var(--fg-bright); }
+  footer { border-top:1px solid var(--border); padding:20px 0; font-size:12px; color:var(--fg-dim); }
+</style></head><body>
+<header><div class="container"><a href="/"><span class="prompt">&gt;</span> note_dude</a></div></header>
+<main><div class="container">
+  <h1>security and vulnerability disclosure</h1>
+  <p class="lead">NoteDude stores private notes. If you find a security problem, tell us privately and we will work with you to fix it.</p>
+
+  <h2>how to report</h2>
+  <ul>
+    <li>Email <a href="mailto:security@notedude.app">security@notedude.app</a>, or</li>
+    <li>use GitHub's private reporting: <a href="https://github.com/app-sciences/notedude2/security/advisories/new">report a vulnerability</a>.</li>
+  </ul>
+  <p>Please include the steps to reproduce, what an attacker could do, and a working proof of concept. Don't open a public issue.</p>
+
+  <h2>in scope</h2>
+  <ul>
+    <li>app.notedude.app (the web app)</li>
+    <li>notedude.app (this site)</li>
+    <li>the NoteDude MCP connector endpoints (mcp.notedude.app)</li>
+    <li>NoteDude mobile clients, once released</li>
+  </ul>
+
+  <h2>testing rules</h2>
+  <ul>
+    <li>Use only accounts you own. If you reach someone else's data, stop, don't keep it, and report it.</li>
+    <li>No denial of service, spam, social engineering or physical attacks.</li>
+    <li>Automated tools only at low volume.</li>
+  </ul>
+
+  <h2>out of scope</h2>
+  <ul>
+    <li>The Firebase web API key and config. They are public by design; Security Rules protect the data.</li>
+    <li>Missing headers without a demonstrated attack.</li>
+    <li>SPF, DKIM and DMARC settings.</li>
+    <li>Clickjacking on pages without sensitive actions, self-XSS and logout CSRF.</li>
+    <li>Rate limits without demonstrated impact.</li>
+    <li>Third-party services (Google, Firebase, Stripe).</li>
+    <li>Outdated libraries without a working exploit.</li>
+    <li>Scanner or AI output you haven't verified.</li>
+  </ul>
+
+  <h2>our response</h2>
+  <p>We acknowledge every report within 3 business days and send a status update at least every 14 days until it is resolved.</p>
+
+  <h2>coordinated disclosure</h2>
+  <p>Please give us 90 days, or until a fix ships, before publishing, unless we agree on something else.</p>
+
+  <h2>safe harbor</h2>
+  <p>Research done in good faith that follows these rules is authorized. We won't pursue legal action against you for it, and we won't treat it as a breach of our terms. If a third party takes action against you over research that followed these rules, we will make it known that your work was authorized. These terms are adapted from the <a href="https://disclose.io">disclose.io</a> core terms (CC0).</p>
+
+  <h2>machine-readable</h2>
+  <p>Contacts are also published at <a href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a>.</p>
+</div></main>
+<footer><div class="container"><a href="/">notedude.app</a> · © 2026 nbino</div></footer>
+</body></html>
